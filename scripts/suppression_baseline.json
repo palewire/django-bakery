@@ -1,0 +1,81 @@
+{
+  "entries": [
+    {
+      "path": "bakery/management/commands/__init__.py",
+      "tool": "ruff",
+      "rule": "N802",
+      "reason": "",
+      "count": 2
+    },
+    {
+      "path": "bakery/management/commands/__init__.py",
+      "tool": "ruff",
+      "rule": "N803",
+      "reason": "",
+      "count": 3
+    },
+    {
+      "path": "bakery/tests/__init__.py",
+      "tool": "ruff",
+      "rule": "S106",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "example/date_views/migrations/0001_initial.py",
+      "tool": "ruff",
+      "rule": "RUF012",
+      "reason": "",
+      "count": 2
+    },
+    {
+      "path": "example/date_views/migrations/0002_auto_20170828_1921.py",
+      "tool": "ruff",
+      "rule": "C405",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "example/date_views/migrations/0002_auto_20170828_1921.py",
+      "tool": "ruff",
+      "rule": "RUF012",
+      "reason": "",
+      "count": 2
+    },
+    {
+      "path": "example/date_views/migrations/0003_auto_20170828_1921.py",
+      "tool": "ruff",
+      "rule": "RUF012",
+      "reason": "",
+      "count": 2
+    },
+    {
+      "path": "example/project/settings.py",
+      "tool": "ruff",
+      "rule": "F403",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "scripts/worktree_bootstrap.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "Commands are never shell strings.",
+      "count": 2
+    },
+    {
+      "path": "scripts/worktree_prune.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "fixed git and gh argument lists, no shell",
+      "count": 1
+    },
+    {
+      "path": "test_settings.py",
+      "tool": "ruff",
+      "rule": "S105",
+      "reason": "",
+      "count": 2
+    }
+  ]
+}

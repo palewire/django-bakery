@@ -47,6 +47,7 @@ dev = [
     "celery>=5.5",
     "check-manifest",
     "check-wheel-contents",
+    "click",
     "deptry",
     "pre-commit",
     "ruff",
@@ -68,7 +69,7 @@ docs = [
     "myst-parser",
     "sphinx",
     "sphinx-autobuild",
-    "sphinx-palewire-theme>=0.1.10",
+    "sphinx-palewire-theme>=0.2.0",
 ]
 
 [tool.setuptools]
@@ -195,7 +196,7 @@ possibly-unresolved-reference = "warn"
 unused-ignore-comment = "error"
 
 [tool.deptry]
-extend_exclude = ["bakery/tests", "docs", "example"]
+extend_exclude = ["bakery/tests", "docs", "example", "scripts"]
 
 [tool.deptry.per_rule_ignores]
 DEP002 = ["celery", "s3fs"]
