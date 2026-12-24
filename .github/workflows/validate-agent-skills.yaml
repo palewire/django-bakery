@@ -1,0 +1,36 @@
+name: Validate agent skills
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/skills/**"
+      - ".github/workflows/validate-agent-skills.yaml"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/skills/**"
+      - ".github/workflows/validate-agent-skills.yaml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate skills
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check the skills (dry run, publishes nothing)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh skill publish .github/skills --dry-run

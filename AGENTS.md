@@ -41,11 +41,41 @@ make verify      # complete local verification
 make hooks       # all pre-commit hooks
 ```
 
+### Lint and type suppressions
+
+`make check` includes `make suppression-check`. It lists every `# noqa`,
+`# ty: ignore[...]` and `# type: ignore` comment in the Python files and
+compares the list with `scripts/suppression_baseline.json`. It fails when a
+suppression is new, or when the baseline lists one that is gone. It never
+writes the baseline.
+
+Never add a suppression just to make a check pass. Fix the code first. If one
+is truly needed, name the rule and give the reason, for example
+`# noqa: S603 - fixed argument list`. To remove entries after cleaning up, run
+`uv run python scripts/check_suppression_inventory.py --write-baseline`. To
+approve a new one, first get a reviewer to agree, then add `--allow-growth`
+and commit the baseline in the same pull request.
+
+### Agent skills
+
+Skills live in `.github/skills/<name>/SKILL.md` (`code-review` and
+`work-safely`). `make link-skills`, which `make bootstrap` also runs, links
+`.claude/skills` to that folder. The Validate agent skills workflow checks the
+layout with `gh skill publish .github/skills --dry-run`, which publishes
+nothing.
+
 Use `make fix` or `make format` only when source changes are intended.
 Do not commit build output, virtual environments, environment files, or
 credentials. Do not edit generated lockfiles by hand.
 
 ## Worktrees and parallel agents
+
+Start new work from `origin/main`: run `git fetch origin main`, then
+`git worktree add -b my-branch ../my-repo-my-branch origin/main`, then
+`make bootstrap`. Never branch from a stale local `main`, and do not use
+`git stash`; make a temporary commit instead. After a pull request merges,
+remove its worktree and branch; `make prune-worktrees` lists the ones that are
+safe to remove (`ARGS=--apply` removes them).
 
 Edit only the current checkout. Do not modify the primary checkout or sibling
 worktrees, and avoid broad reset or clean operations. Coordinate changes to

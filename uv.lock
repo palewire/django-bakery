@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -993,6 +993,7 @@ dev = [
     { name = "celery" },
     { name = "check-manifest" },
     { name = "check-wheel-contents" },
+    { name = "click" },
     { name = "deptry" },
     { name = "pre-commit" },
     { name = "ruff" },
@@ -1034,6 +1035,7 @@ dev = [
     { name = "celery", specifier = ">=5.5" },
     { name = "check-manifest" },
     { name = "check-wheel-contents" },
+    { name = "click" },
     { name = "deptry" },
     { name = "pre-commit" },
     { name = "ruff" },
@@ -1046,7 +1048,7 @@ docs = [
     { name = "myst-parser" },
     { name = "sphinx" },
     { name = "sphinx-autobuild" },
-    { name = "sphinx-palewire-theme", specifier = ">=0.1.10" },
+    { name = "sphinx-palewire-theme", specifier = ">=0.2.0" },
 ]
 test = [
     { name = "celery", specifier = ">=5.5" },
@@ -2991,16 +2993,16 @@ wheels = [
 
 [[package]]
 name = "sphinx-palewire-theme"
-version = "0.1.10"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/22/3f/c5d5357ce93abcb9b066a648f596ee028c4a44d05debe192b331e75c68a3/sphinx_palewire_theme-0.1.10.tar.gz", hash = "sha256:415712185cae43328ccd9fbc40ad2d84643d91900a241a5f93b62ea3cb19baac", size = 105983, upload-time = "2026-08-28T10:26:42.196Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/df/a8/34c0aca569f1f8c6dd90fcd3943ab7d335f312213e612fdb156cefe7d637/sphinx_palewire_theme-0.2.0.tar.gz", hash = "sha256:cb4b6543357049584cbab14191b03d18983e3d0a3c42a0051ccdae77bcf5903a", size = 87981, upload-time = "2026-12-18T03:01:34.138Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f3/5b/336a782387ceed979bb99b76aeefbd856a59750b7fcad22fdff66f638004/sphinx_palewire_theme-0.1.10-py3-none-any.whl", hash = "sha256:a16f04c17d55f210ee02d80db55c56372de766797a47fcf7b1a7ff23b3c411e0", size = 15553, upload-time = "2026-08-28T10:26:41.167Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/da/9940dea34f5fe9bd8010a3ef4d60463aeb0e9442923c6c353a7194433f0e/sphinx_palewire_theme-0.2.0-py3-none-any.whl", hash = "sha256:f647ecb57e9866e067036eb3adea2948c6b75023963d2577b79e9184477720e9", size = 15342, upload-time = "2026-12-18T03:01:32.864Z" },
 ]
 
 [[package]]
