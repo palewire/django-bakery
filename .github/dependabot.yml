@@ -9,6 +9,11 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    ignore:
+      # docutils is pulled in by Sphinx. Sphinx <=9.1.1 needs docutils<0.23 and Sphinx 9.2
+      # (docutils 0.23) needs Python 3.12+, so Dependabot's single-version bump cannot
+      # resolve while Python 3.11 is supported. uv moves it when Sphinx moves.
+      - dependency-name: "docutils"
     groups:
       python-dependencies:
         patterns: ["*"]
