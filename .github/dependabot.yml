@@ -5,18 +5,34 @@
 
 version: 2
 updates:
-  - package-ecosystem: "pip"
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
     ignore:
       # docutils is pulled in by Sphinx. Sphinx <=9.1.1 needs docutils<0.23 and Sphinx 9.2
       # (docutils 0.23) needs Python 3.12+, so Dependabot's single-version bump cannot
       # resolve while Python 3.11 is supported. uv moves it when Sphinx moves.
       - dependency-name: "docutils"
+      # Sphinx 9.1 needs Python 3.12+ and 9.2 needs 3.13+, so Dependabot cannot resolve
+      # them while Python 3.11 is supported. Remove when Python 3.11 support is dropped.
+      - dependency-name: "sphinx"
+        versions: [">=9.1"]
+      # Django 6 needs Python 3.12+, so Dependabot cannot resolve it while Python 3.11
+      # is supported. Remove when Python 3.11 support is dropped.
+      - dependency-name: "django"
+        versions: [">=6.0"]
+    # Major updates are left out, so each gets its own pull request.
     groups:
       python-dependencies:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -25,6 +41,11 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    # Major updates are left out, so each gets its own pull request.
     groups:
       github-actions:
         patterns: ["*"]
+        update-types: ["minor", "patch"]

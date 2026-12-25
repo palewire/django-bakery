@@ -88,8 +88,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     if: >-
-      github.event_name == 'push' &&
-      github.ref_name == 'main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main' &&
       vars.DOCS_DEPLOY_ENABLED == 'true'
     environment: docs-production
     permissions:
