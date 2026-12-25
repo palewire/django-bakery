@@ -129,6 +129,50 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  docs:
+    name: Check documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.8"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install Python
+        run: uv python install 3.13
+
+      - name: Install Python dependencies
+        run: make install-docs
+
+      - name: Build Sphinx documentation
+        run: make docs-check
+
+      - name: Prune uv cache
+        run: uv cache prune --ci
+
+  # The one check that branch rules require. It runs even when earlier jobs
+  # fail, and passes only if every one of them passed.
+  ci-ok:
+    name: ci-ok
+    runs-on: ubuntu-latest
+    needs: [check, test-python, docs, build]
+    if: always()
+    steps:
+      - name: Require every job to pass
+        if: >-
+          contains(needs.*.result, 'failure') ||
+          contains(needs.*.result, 'cancelled') ||
+          contains(needs.*.result, 'skipped')
+        run: exit 1
+
   release:
     name: PyPI release
     runs-on: ubuntu-latest

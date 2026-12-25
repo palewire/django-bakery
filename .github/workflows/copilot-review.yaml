@@ -1,0 +1,26 @@
+name: Copilot review
+
+# The logic lives in one place: .github/actions/copilot-reviewed in
+# palewire/python-open-source-template. Require the copilot-reviewed check and
+# resolved conversations on the default branch to hold merges for a review.
+
+permissions: {}
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  copilot-reviewed:
+    name: copilot-reviewed
+    runs-on: ubuntu-latest
+    if: ${{ !github.event.pull_request.draft }}
+    timeout-minutes: 30
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: palewire/python-open-source-template/.github/actions/copilot-reviewed@main
