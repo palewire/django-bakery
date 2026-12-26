@@ -1,7 +1,5 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://help.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# Dependabot settings. The standard is documented in AGENTS.md
+# in palewire/python-open-source-template.
 
 version: 2
 updates:
@@ -15,6 +13,11 @@ updates:
     # Wait a week before taking a new release. Security fixes do not wait.
     cooldown:
       default-days: 7
+    # Major updates are left out, so each gets its own pull request.
+    groups:
+      python-dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     ignore:
       # docutils is pulled in by Sphinx. Sphinx <=9.1.1 needs docutils<0.23 and Sphinx 9.2
       # (docutils 0.23) needs Python 3.12+, so Dependabot's single-version bump cannot
@@ -28,9 +31,20 @@ updates:
       # is supported. Remove when Python 3.11 support is dropped.
       - dependency-name: "django"
         versions: [">=6.0"]
+
+  - package-ecosystem: "docker"
+    directory: "/.devcontainer"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
     # Major updates are left out, so each gets its own pull request.
     groups:
-      python-dependencies:
+      docker-dependencies:
         patterns: ["*"]
         update-types: ["minor", "patch"]
 
