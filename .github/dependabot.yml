@@ -1,5 +1,5 @@
-# Dependabot settings. The standard is documented in AGENTS.md
-# in palewire/python-open-source-template.
+# Dependabot settings. The standard is documented in AGENTS.md of
+# palewire/python-open-source-template (see issue #358).
 
 version: 2
 updates:
@@ -31,6 +31,9 @@ updates:
       # is supported. Remove when Python 3.11 support is dropped.
       - dependency-name: "django"
         versions: [">=6.0"]
+      # soupsieve 4 makes the lock file pull in a very old beautifulsoup4.
+      - dependency-name: "soupsieve"
+        versions: [">=4, <5"]
 
   - package-ecosystem: "docker"
     directory: "/.devcontainer"
